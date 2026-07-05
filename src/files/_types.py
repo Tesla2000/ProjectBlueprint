@@ -21,3 +21,4 @@ class FileType(StrEnum):
     DEVCONTAINER_JSON = auto()
     CLAUDE_REVIEW_WORKFLOW = auto()
     CLAUDE_SETTINGS = auto()
+    CLAUDE_SETTINGS_LOCAL = auto()

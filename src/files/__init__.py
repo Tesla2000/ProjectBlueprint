@@ -3,6 +3,7 @@ from typing import Annotated
 from pydantic import Discriminator
 
 from src.files.claude.claude_settings import ClaudeSettings
+from src.files.claude.claude_settings_local import ClaudeSettingsLocal
 from src.files.devcontainer import DevcontainerJsonFile
 from src.files.file import File
 from src.files.github.code_owners_file import CodeOwnersFile
@@ -43,7 +44,8 @@ AnyFile = Annotated[
     | PythonVersionFile
     | DevcontainerJsonFile
     | ClaudeReviewWorkflow
-    | ClaudeSettings,
+    | ClaudeSettings
+    | ClaudeSettingsLocal,
     Discriminator("type"),
 ]
 
@@ -51,6 +53,7 @@ __all__ = [
     "AnyFile",
     "ClaudeReviewWorkflow",
     "ClaudeSettings",
+    "ClaudeSettingsLocal",
     "CodeOwnersFile",
     "Dependency",
     "DevcontainerJsonFile",
