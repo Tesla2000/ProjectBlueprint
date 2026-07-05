@@ -128,6 +128,7 @@ log_date_format = "%Y-%m-%d %H:%M:%S"
 exclude_lines = [
     "if TYPE_CHECKING:",
     "assert_never",
+    "case _ as never:",
 ]
 
 [tool.mypy]
