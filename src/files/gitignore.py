@@ -25,6 +25,7 @@ class Gitignore(FileBase):
         "/.coverage",
         "__pycache__/",
         "*.pyc",
+        "/.claude/settings.local.json",
     )
     content: str = Field(
         default_factory=lambda validated_data: "\n".join(
