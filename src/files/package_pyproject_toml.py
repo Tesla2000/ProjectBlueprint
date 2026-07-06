@@ -137,6 +137,7 @@ strict = true
 $mypy_plugins
 mypy_path = "stubs"
 exclude = ["^tests/"]
+disable_error_code = ["overload-overlap"]  # resolves correctly by more specific overload
 """
 
     def _get_content(self, project_root: Path) -> str:
