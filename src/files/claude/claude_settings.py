@@ -16,6 +16,8 @@ class ClaudeSettings(FileBase):
       "Edit(./.pre-commit-config.yaml)",
       "Write(./pyproject.toml)",
       "Edit(./pyproject.toml)",
+      "Write(./mypy.ini)",
+      "Edit(./mypy.ini)",
       "Write(./.claude/settings.json)",
       "Edit(./.claude/settings.json)",
       "Write(./.claude/settings.local.json)",
