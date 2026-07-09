@@ -28,6 +28,7 @@ on:
 jobs:
   bump_and_tag:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: github.event_name == 'push' ||
         (github.event_name == 'pull_request' && github.event.pull_request.merged == true)
 
