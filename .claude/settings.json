@@ -1,4 +1,18 @@
 {
+  "permissions": {
+    "deny": [
+      "Write(./.pre-commit-config.yaml)",
+      "Edit(./.pre-commit-config.yaml)",
+      "Write(./pyproject.toml)",
+      "Edit(./pyproject.toml)",
+      "Write(./mypy.ini)",
+      "Edit(./mypy.ini)",
+      "Write(./.coveragerc)",
+      "Edit(./.coveragerc)",
+      "Read(./.env)",
+      "Bash(cat .env)"
+    ]
+  },
   "sandbox": {
     "enabled": true,
     "network": {
