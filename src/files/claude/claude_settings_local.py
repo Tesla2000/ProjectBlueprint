@@ -17,6 +17,19 @@ class ClaudeSettingsLocal(FileBase):
       "Bash(git commit *)",
       "Bash(git commit)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "EnterPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\\"hookSpecificOutput\\":{\\"hookEventName\\":\\"PostToolUse\\",\\"additionalContext\\":\\"Interview me to find the goal for this change and the acceptance criteria. The baseline acceptance criteria is pre-commit and github test workflows passing.\\"}}'"
+          }
+        ]
+      }
+    ]
   }
 }
 """
