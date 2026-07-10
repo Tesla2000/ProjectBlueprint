@@ -22,6 +22,8 @@ class ClaudeSettings(FileBase):
       "Edit(./.claude/settings.json)",
       "Write(./.claude/settings.local.json)",
       "Edit(./.claude/settings.local.json)",
+      "Write(./.coveragerc)",
+      "Edit(./.coveragerc)",
       "Read(./.env)",
       "Bash(cat .env)"
     ]
