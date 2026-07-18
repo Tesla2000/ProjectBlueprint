@@ -9,8 +9,6 @@ from pydantic import BaseModel, Field
 
 from src.files import (
     ClaudeReviewWorkflow,
-    ClaudeSettings,
-    ClaudeSettingsLocal,
     CodeOwnersFile,
     DevcontainerJsonFile,
     File,
@@ -186,8 +184,6 @@ class Template(BaseModel, ABC):
         relative_path=Path(".devcontainer/post-create.sh"),
         content=_DEVCONTAINER_POST_CREATE,
     )
-    claude_settings: ClaudeSettings = ClaudeSettings()
-    claude_settings_local: ClaudeSettingsLocal = ClaudeSettingsLocal()
     claude_review_workflow: ClaudeReviewWorkflow | None = (
         ClaudeReviewWorkflow()
     )
@@ -214,8 +210,6 @@ class Template(BaseModel, ABC):
                     self.devcontainer_dockerfile,
                     self.devcontainer_claude_settings,
                     self.devcontainer_post_create,
-                    self.claude_settings,
-                    self.claude_settings_local,
                     self.claude_review_workflow,
                 ),
             )

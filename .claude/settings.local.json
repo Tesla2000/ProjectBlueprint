@@ -1,7 +1,18 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:docs.github.com)"
+      "WebFetch(domain:docs.github.com)",
+      "Read(//home/filip/.agentskills/gh-address-comments/**)",
+      "Read(//home/filip/.agentskills/gh-fix-ci/**)",
+      "Read(//home/filip/.agentskills/linear/**)",
+      "Bash(git -C /home/filip/PassionProjects/ai-knowledge remote -v)",
+      "Bash(git -C /home/filip/PassionProjects/ai-knowledge log --oneline -10)",
+      "Bash(git *)",
+      "Read(//home/filip/.agentskills/**)",
+      "Bash(mkdir -p /home/filip/PassionProjects/ai-knowledge/commands/gh-address-comments /home/filip/PassionProjects/ai-knowledge/commands/gh-fix-ci /home/filip/PassionProjects/ai-knowledge/commands/linear)",
+      "Bash(cp /home/filip/.agentskills/gh-address-comments/SKILL.md /home/filip/PassionProjects/ai-knowledge/commands/gh-address-comments/)",
+      "Bash(cp /home/filip/.agentskills/gh-fix-ci/SKILL.md /home/filip/PassionProjects/ai-knowledge/commands/gh-fix-ci/)",
+      "Bash(cp /home/filip/.agentskills/linear/SKILL.md /home/filip/PassionProjects/ai-knowledge/commands/linear/)"
     ],
     "deny": [
       "Bash(npm install*)",
