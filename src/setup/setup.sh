@@ -11,6 +11,7 @@ uv run pre-commit autoupdate
 git add .
 git commit -m "Initial commit"
 
-git subtree add --prefix=.claude git@github.com:Tesla2000/ai-knowledge.git main --squash
+git submodule add -b main git@github.com:Tesla2000/ai-knowledge.git .claude
+git submodule add -b main https://github.com/Tesla2000/devcontainer .devcontainer
 
 uv run pre-commit install --hook-type pre-commit --hook-type pre-push
