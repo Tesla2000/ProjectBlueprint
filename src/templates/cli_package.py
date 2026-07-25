@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -46,7 +46,7 @@ if __name__ == "__main__":  # pragma: no cover
 
 def _default_pyproject_toml(
     data: Mapping[str, object],  # ignore
-) -> PackagePyprojectToml:
+) -> Annotated[PackagePyprojectToml, TypeError]:
     description = data["description"]
     if not isinstance(description, str):
         msg = f"{description=} is not an instance of str"
@@ -69,7 +69,7 @@ def _default_pyproject_toml(
 
 def _default_pre_commit_config_cli(
     data: Mapping[str, object],  # ignore
-) -> PreCommitConfig:
+) -> Annotated[PreCommitConfig, Exception]:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
