@@ -4,6 +4,7 @@ from abc import ABC
 from collections.abc import Mapping
 from contextlib import ExitStack
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -96,7 +97,9 @@ uv run pre-commit install --overwrite --hook-type pre-commit --hook-type pre-pus
 """
 
 
-def _default_readme(data: Mapping[str, object]) -> ReadmeFile | None:
+def _default_readme(
+    data: Mapping[str, object],
+) -> Annotated[ReadmeFile | None, TypeError]:
     description = data.get("description")
     if not isinstance(description, str):
         return None
@@ -111,7 +114,7 @@ def _default_readme(data: Mapping[str, object]) -> ReadmeFile | None:
 
 def _default_python_version_file(
     data: Mapping[str, object],  # ignore
-) -> PythonVersionFile:
+) -> Annotated[PythonVersionFile, TypeError]:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
@@ -123,7 +126,7 @@ def _default_python_version_file(
 
 def _default_pre_commit_config(
     data: Mapping[str, object],  # ignore
-) -> PreCommitConfig:
+) -> Annotated[PreCommitConfig, TypeError]:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
@@ -135,7 +138,7 @@ def _default_pre_commit_config(
 
 def _default_devcontainer_json(
     data: Mapping[str, object],  # ignore
-) -> DevcontainerJsonFile:
+) -> Annotated[DevcontainerJsonFile, TypeError]:
     repo_name = data["repo_name"]
     if not isinstance(repo_name, str):
         msg = f"{repo_name=} is not an instance of str"

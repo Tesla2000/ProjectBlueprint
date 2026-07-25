@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -21,7 +21,7 @@ from src.templates._type import TemplateType
 
 def _default_pyproject_toml(
     data: Mapping[str, object],  # ignore
-) -> PackagePyprojectToml:
+) -> Annotated[PackagePyprojectToml, TypeError]:
     description = data["description"]
     if not isinstance(description, str):
         msg = f"{description=} is not an instance of str"
@@ -36,7 +36,7 @@ def _default_pyproject_toml(
 
 def _default_readme(
     data: Mapping[str, object],  # ignore
-) -> ReadmeFile:
+) -> Annotated[ReadmeFile, TypeError]:
     description = data["description"]
     if not isinstance(description, str):
         msg = f"{description=} is not an instance of str"
@@ -59,7 +59,7 @@ def _default_readme(
 
 def _default_tests_workflow(
     data: Mapping[str, object],  # ignore
-) -> TestsWorkflow:
+) -> Annotated[TestsWorkflow, TypeError]:
     python_version = data.get("python_version", PythonVersion(minor=9))
     if not isinstance(python_version, PythonVersion):
         msg = (

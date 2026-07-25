@@ -19,7 +19,7 @@ from src.setup import GitHubSetup
 from src.templates import AnyTemplate
 
 
-def _ensure_absolute(path: Path) -> Path:
+def _ensure_absolute(path: Path) -> Annotated[Path, ValueError]:
     if not path.is_absolute():
         msg = f"{path} is not absolute"
         raise ValueError(msg)
@@ -55,12 +55,12 @@ class Generate(BaseSettings):
         )
         return data
 
-    def cli_cmd(self) -> None:
+    def cli_cmd(self) -> Annotated[None, Exception]:
         self.project_path.mkdir()
         try:
             self.template.generate(self.project_path)
             self.setup.run(self.project_path)
-        except:
+        except Exception:
             shutil.rmtree(self.project_path)
             raise
 

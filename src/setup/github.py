@@ -4,6 +4,7 @@ import os
 import subprocess
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Annotated
 
 from github import Github
 from github.AuthenticatedUser import AuthenticatedUser
@@ -22,7 +23,7 @@ class GitHubSetup(BaseModel):
     branch_protection_settings: BranchProtectionSettings | None = None
     repo_secrets: Mapping[str, SecretStr] = Field(default_factory=dict)
 
-    def run(self, project_path: Path) -> None:
+    def run(self, project_path: Path) -> Annotated[None, TypeError, Exception]:
         env = os.environ.copy()
         env["PATH"] = ":".join(
             [
@@ -69,6 +70,6 @@ class GitHubSetup(BaseModel):
                 )
             for name, secret in self.repo_secrets.items():
                 repo.create_secret(name, secret.get_secret_value())
-        except:
+        except Exception:
             repo.delete()
             raise

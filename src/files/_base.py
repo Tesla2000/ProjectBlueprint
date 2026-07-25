@@ -1,6 +1,7 @@
 from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict
 
@@ -25,14 +26,14 @@ class FileBase(BaseModel):
     @contextmanager
     def revert_on_fail(
         self, project_root: Path
-    ) -> Generator[None, None, None]:
+    ) -> Annotated[Generator[None, None, None], Exception]:
         content = None
         path = self.get_path(project_root)
         if path.exists():
             content = path.read_text()
         try:
             yield
-        except:
+        except Exception:
             if content is None:
                 path.unlink()
             else:

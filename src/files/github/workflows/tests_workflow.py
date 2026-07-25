@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field
 
@@ -12,7 +12,7 @@ from src.files.python_version_file import PythonVersion
 
 def _content(
     validated_data: dict[str, object],  # ignore
-) -> str:
+) -> Annotated[str, TypeError]:
     python_version = validated_data.get(
         "python_version", PythonVersion(minor=12)
     )

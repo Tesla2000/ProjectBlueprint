@@ -30,7 +30,7 @@ repos:
     hooks:
       - id: ruff-format
       - id: ruff
-        args: [ "--extend-ignore=E501" ]
+        args: [ "--extend-ignore=E501", --fix ]
   - repo: https://github.com/asottile/pyupgrade
     rev: v3.21.2
     hooks:
@@ -67,10 +67,10 @@ repos:
         args: [ --strict, --config-file, pyproject.toml ]
         exclude: ^(tests/|scripts/)
   - repo: https://github.com/Tesla2000/any-hook
-    rev: v3.11.0
+    rev: v3.22.0
     hooks:
       - id: any-hook
-        args: [--modifiers, '[$package-dependent{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "any-to-object"},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr","print"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type":"typing-to-builtin"},{"type":"comment-detector","patterns":["type:\\s*ignore","mypy:","pragma: no cover"]}]']
+        args: [--modifiers, '[$package-dependent{"type": "raise-annotation-check"},{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "any-to-object"},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr","print"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type":"typing-to-builtin"},{"type":"comment-detector","patterns":["type:\\s*ignore","mypy:","pragma: no cover"]}]']
 """
 
     def _get_content(self, project_root: Path) -> str:
