@@ -49,7 +49,7 @@ repos:
           [
             ".",
             "--exclude",
-            ".venv,venv,tests",
+            ".venv,venv,tests,.claude",
             "--ignore-attributes-for-classes=.*",
             "--ignore-decorators=@app.*,@pytest.fixture,@property,@model_validator,@field_serializer,@field_validator",
             "--ignore-names=Meta,__dict__,cli_cmd",
