@@ -23,7 +23,9 @@ class GitHubSetup(BaseModel):
     branch_protection_settings: BranchProtectionSettings | None = None
     repo_secrets: Mapping[str, SecretStr] = Field(default_factory=dict)
 
-    def run(self, project_path: Path) -> Annotated[None, TypeError, Exception]:
+    def run(
+        self, project_path: Path
+    ) -> Annotated[None, TypeError, Exception, RuntimeError]:
         env = os.environ.copy()
         env["PATH"] = ":".join(
             [
@@ -32,6 +34,8 @@ class GitHubSetup(BaseModel):
                 env.get("PATH", ""),
             ]
         )
+        env.pop("VIRTUAL_ENV", None)
+        env.pop("UV_PROJECT_ENVIRONMENT", None)
         subprocess.run(  # nosec B603 B607
             ["bash", str(Path("src/setup/setup.sh").resolve())],
             cwd=project_path,
@@ -59,11 +63,22 @@ class GitHubSetup(BaseModel):
                 cwd=project_path,
                 check=True,
             )
-            subprocess.run(  # nosec B603 B607
-                ["git", "push", "-u", "origin", self.main_branch],
+            push_result = subprocess.run(  # nosec B603 B607
+                [
+                    "git",
+                    "push",
+                    "--no-verify",
+                    "-u",
+                    "origin",
+                    self.main_branch,
+                ],
                 cwd=project_path,
-                check=True,
+                capture_output=True,
+                text=True,
+                check=False,
             )
+            if push_result.returncode:
+                raise RuntimeError(push_result.stdout + push_result.stderr)
             if self.branch_protection_settings is not None:
                 repo.get_branch(self.main_branch).edit_protection(
                     **self.branch_protection_settings.model_dump(mode="json")

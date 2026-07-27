@@ -26,7 +26,7 @@ repos:
       - id: autoflake
         args: [ --remove-all-unused-imports, --in-place ]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.16
+    rev: v0.16.0
     hooks:
       - id: ruff-format
       - id: ruff
@@ -57,7 +57,7 @@ repos:
           ]
         stages: [ pre-commit ]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.1.0
+    rev: v2.3.0
     hooks:
       - id: mypy
         additional_dependencies:
