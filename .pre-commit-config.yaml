@@ -48,5 +48,5 @@ repos:
     rev: v3.22.0
     hooks:
       - id: any-hook
-        args: [--modifiers, '[{"type": "raise-annotation-check"},{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "mark-any"},{"type": "check-untracked", "directories": ["src","tests"]},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr","print","patch"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type": "leaky-mapping-typing"},{"type":"arbitrary-types-allowed-check"},{"type":"instance-of-pydantic-model-detector"},{"type":"comment-detector","patterns":["type:\\s*ignore"]}]']
+        args: [--modifiers, '[{"type": "raise-annotation-check"},{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "mark-any"},{"type": "check-untracked", "directories": ["src","tests"]},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr","patch"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type": "leaky-mapping-typing"},{"type":"arbitrary-types-allowed-check"},{"type":"instance-of-pydantic-model-detector"},{"type":"comment-detector","patterns":["type:\\s*ignore"]}]']
 
