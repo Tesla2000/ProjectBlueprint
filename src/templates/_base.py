@@ -11,7 +11,6 @@ from pydantic import BaseModel, Field
 from src.files import (
     ClaudeReviewWorkflow,
     CodeOwnersFile,
-    DevcontainerJsonFile,
     File,
     Gitignore,
     MitLicense,
@@ -136,16 +135,6 @@ def _default_pre_commit_config(
     return PreCommitConfig(python_version=python_version)
 
 
-def _default_devcontainer_json(
-    data: Mapping[str, object],  # ignore
-) -> Annotated[DevcontainerJsonFile, TypeError]:
-    repo_name = data["repo_name"]
-    if not isinstance(repo_name, str):
-        msg = f"{repo_name=} is not an instance of str"
-        raise TypeError(msg)
-    return DevcontainerJsonFile(repo_name=repo_name)
-
-
 class Template(BaseModel, ABC):
     type: TemplateType
     description: str | None = None
@@ -163,7 +152,6 @@ class Template(BaseModel, ABC):
         default_factory=_default_pre_commit_config
     )
     setup_script: SetupScript | None = SetupScript()
-    env_file: File | None = File(relative_path=Path(".env"), content="")
     python_version_file: PythonVersionFile | None = Field(
         default_factory=_default_python_version_file
     )
@@ -171,21 +159,6 @@ class Template(BaseModel, ABC):
     package_file: PackageFile | None = PackageFile()
     tests_init_file: File | None = File(
         relative_path=Path("tests/__init__.py"), content=""
-    )
-    devcontainer_json: DevcontainerJsonFile = Field(
-        default_factory=_default_devcontainer_json
-    )
-    devcontainer_dockerfile: File = File(
-        relative_path=Path(".devcontainer/Dockerfile"),
-        content=_DEVCONTAINER_DOCKERFILE,
-    )
-    devcontainer_claude_settings: File = File(
-        relative_path=Path(".devcontainer/claude-settings.json"),
-        content=_DEVCONTAINER_CLAUDE_SETTINGS,
-    )
-    devcontainer_post_create: File = File(
-        relative_path=Path(".devcontainer/post-create.sh"),
-        content=_DEVCONTAINER_POST_CREATE,
     )
     claude_review_workflow: ClaudeReviewWorkflow | None = (
         ClaudeReviewWorkflow()
@@ -203,16 +176,11 @@ class Template(BaseModel, ABC):
                     self.code_owners_file,
                     self.pre_commit_config,
                     self.setup_script,
-                    self.env_file,
                     self.python_version_file,
                     self.gitignore,
                     self.package_file,
                     self.tests_init_file,
                     self.license,
-                    self.devcontainer_json,
-                    self.devcontainer_dockerfile,
-                    self.devcontainer_claude_settings,
-                    self.devcontainer_post_create,
                     self.claude_review_workflow,
                 ),
             )

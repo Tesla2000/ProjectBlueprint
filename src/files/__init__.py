@@ -2,7 +2,6 @@ from typing import Annotated
 
 from pydantic import Discriminator
 
-from src.files.devcontainer import DevcontainerJsonFile
 from src.files.file import File
 from src.files.github.code_owners_file import CodeOwnersFile
 from src.files.github.workflows.claude_review_workflow import (
@@ -40,7 +39,6 @@ AnyFile = Annotated[
     | PyTypedFile
     | CodeOwnersFile
     | PythonVersionFile
-    | DevcontainerJsonFile
     | ClaudeReviewWorkflow,
     Discriminator("type"),
 ]
@@ -50,7 +48,6 @@ __all__ = [
     "ClaudeReviewWorkflow",
     "CodeOwnersFile",
     "Dependency",
-    "DevcontainerJsonFile",
     "File",
     "Gitignore",
     "MitLicense",

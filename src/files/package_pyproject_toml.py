@@ -96,6 +96,13 @@ source = ["$project_name_low"]
 fail_under = 100
 show_missing = true
 skip_covered = true
+exclude_lines = [
+    "if TYPE_CHECKING:",
+    "assert_never",
+    "case _ as never:",
+    "\\\\.\\\\.\\\\.",
+    "pass",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -109,7 +116,7 @@ line-length = 79
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "EM102", "TRY003", "TC001", "TC002", "TC003"]
+ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "CPY001", "EM102", "TRY003", "TRY301", "TC001", "TC002", "TC003"]
 
 [tool.pytest.ini_options]
 markers = [
@@ -123,15 +130,6 @@ log_cli = false
 log_cli_level = "DEBUG"
 log_format = "%(asctime)s [%(levelname)8s] %(message)s"
 log_date_format = "%Y-%m-%d %H:%M:%S"
-
-[tool.coverage.report]
-exclude_lines = [
-    "if TYPE_CHECKING:",
-    "assert_never",
-    "case _ as never:",
-    "\\.\\.\\.",
-    "pass",
-]
 
 [tool.mypy]
 python_version = "$python_version"
