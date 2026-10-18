@@ -20,3 +20,7 @@ class FileType(StrEnum):
     CODE_OWNERS = auto()
     DEVCONTAINER_JSON = auto()
     CLAUDE_REVIEW_WORKFLOW = auto()
+    INDEX_HTML = auto()
+    CLOUDFORMATION_STACK = auto()
+    DEPLOY_SCRIPT = auto()
+    DEPLOYMENT_GUIDE = auto()

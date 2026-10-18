@@ -14,7 +14,7 @@ from src.files import (
     PythonVersion,
 )
 from src.files._base import FileBase
-from src.templates._base import Template
+from src.templates._python import PythonTemplate
 from src.templates._type import TemplateType
 
 _CLI_MYPY_DEPS = (
@@ -82,9 +82,8 @@ def _default_pre_commit_config_cli(
     )
 
 
-class CliPackage(Template):
+class CliPackage(PythonTemplate):
     type: Literal[TemplateType.CLI_SCRIPT] = TemplateType.CLI_SCRIPT
-    description: str
     pyproject_toml: PackagePyprojectToml | None = Field(
         default_factory=_default_pyproject_toml
     )

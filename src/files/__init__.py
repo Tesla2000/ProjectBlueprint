@@ -2,6 +2,9 @@ from typing import Annotated
 
 from pydantic import Discriminator
 
+from src.files.aws.deploy_script import DeployScript
+from src.files.aws.deployment_guide import DeploymentGuide
+from src.files.aws.stack_yaml import StackYaml
 from src.files.file import File
 from src.files.github.code_owners_file import CodeOwnersFile
 from src.files.github.workflows.claude_review_workflow import (
@@ -23,6 +26,7 @@ from src.files.python_version_file import PythonVersion, PythonVersionFile
 from src.files.readme import ReadmeFile
 from src.files.setup_script import SetupScript
 from src.files.src.package_init_py import PackageFile
+from src.files.static_site.index_html import IndexHtml
 
 AnyFile = Annotated[
     File
@@ -39,7 +43,11 @@ AnyFile = Annotated[
     | PyTypedFile
     | CodeOwnersFile
     | PythonVersionFile
-    | ClaudeReviewWorkflow,
+    | ClaudeReviewWorkflow
+    | IndexHtml
+    | StackYaml
+    | DeployScript
+    | DeploymentGuide,
     Discriminator("type"),
 ]
 
@@ -48,8 +56,11 @@ __all__ = [
     "ClaudeReviewWorkflow",
     "CodeOwnersFile",
     "Dependency",
+    "DeployScript",
+    "DeploymentGuide",
     "File",
     "Gitignore",
+    "IndexHtml",
     "MitLicense",
     "PackageFile",
     "PackagePyprojectToml",
@@ -60,6 +71,7 @@ __all__ = [
     "PythonVersionFile",
     "ReadmeFile",
     "SetupScript",
+    "StackYaml",
     "TestsWorkflow",
     "VersionPatchWorkflow",
 ]
