@@ -25,5 +25,3 @@ class FileType(StrEnum):
     DEPLOY_SCRIPT = auto()
     DEPLOYMENT_GUIDE = auto()
     CLAUDE_MD = auto()
-    LAT_INDEX = auto()
-    LAT_DOCS_WORKFLOW = auto()

@@ -11,7 +11,6 @@ from src.files.github.code_owners_file import CodeOwnersFile
 from src.files.github.workflows.claude_review_workflow import (
     ClaudeReviewWorkflow,
 )
-from src.files.github.workflows.lat_docs_workflow import LatDocsWorkflow
 from src.files.github.workflows.pre_commit_run_workflow import (
     PreCommitRunWorkflow,
 )
@@ -20,7 +19,6 @@ from src.files.github.workflows.version_patch_workflow import (
     VersionPatchWorkflow,
 )
 from src.files.gitignore import Gitignore
-from src.files.lat_md.index_md import LatIndexFile
 from src.files.mit_license import MitLicense
 from src.files.package_pyproject_toml import Dependency, PackagePyprojectToml
 from src.files.pre_commit_config import PreCommitConfig
@@ -51,9 +49,7 @@ AnyFile = Annotated[
     | StackYaml
     | DeployScript
     | DeploymentGuide
-    | ClaudeMdFile
-    | LatIndexFile
-    | LatDocsWorkflow,
+    | ClaudeMdFile,
     Discriminator("type"),
 ]
 
@@ -68,8 +64,6 @@ __all__ = [
     "File",
     "Gitignore",
     "IndexHtml",
-    "LatDocsWorkflow",
-    "LatIndexFile",
     "MitLicense",
     "PackageFile",
     "PackagePyprojectToml",

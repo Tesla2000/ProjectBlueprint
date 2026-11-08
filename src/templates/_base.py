@@ -13,8 +13,6 @@ from src.files import (
     ClaudeReviewWorkflow,
     CodeOwnersFile,
     Gitignore,
-    LatDocsWorkflow,
-    LatIndexFile,
     MitLicense,
     ReadmeFile,
 )
@@ -45,8 +43,6 @@ class Template(BaseModel, ABC):
         ClaudeReviewWorkflow()
     )
     claude_md: ClaudeMdFile | None = ClaudeMdFile()
-    lat_index: LatIndexFile | None = LatIndexFile()
-    lat_docs_workflow: LatDocsWorkflow | None = LatDocsWorkflow()
 
     @property
     def files(self) -> tuple[FileBase, ...]:
@@ -60,8 +56,6 @@ class Template(BaseModel, ABC):
                     self.license,
                     self.claude_review_workflow,
                     self.claude_md,
-                    self.lat_index,
-                    self.lat_docs_workflow,
                 ),
             )
         )
