@@ -24,3 +24,4 @@ class FileType(StrEnum):
     CLOUDFORMATION_STACK = auto()
     DEPLOY_SCRIPT = auto()
     DEPLOYMENT_GUIDE = auto()
+    CLAUDE_MD = auto()

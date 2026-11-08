@@ -9,6 +9,7 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 
 from src.files import (
+    ClaudeMdFile,
     ClaudeReviewWorkflow,
     CodeOwnersFile,
     Gitignore,
@@ -41,6 +42,7 @@ class Template(BaseModel, ABC):
     claude_review_workflow: ClaudeReviewWorkflow | None = (
         ClaudeReviewWorkflow()
     )
+    claude_md: ClaudeMdFile | None = ClaudeMdFile()
 
     @property
     def files(self) -> tuple[FileBase, ...]:
@@ -53,6 +55,7 @@ class Template(BaseModel, ABC):
                     self.gitignore,
                     self.license,
                     self.claude_review_workflow,
+                    self.claude_md,
                 ),
             )
         )
