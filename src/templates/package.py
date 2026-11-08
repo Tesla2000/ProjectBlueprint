@@ -15,7 +15,7 @@ from src.files import (
     VersionPatchWorkflow,
 )
 from src.files._base import FileBase
-from src.templates._base import Template
+from src.templates._python import PythonTemplate
 from src.templates._type import TemplateType
 
 
@@ -43,17 +43,10 @@ def _default_readme(
         raise TypeError(msg)
     author = data.get("author")
     repo_name = data.get("repo_name")
-    python_version = data.get("python_version", PythonVersion(minor=9))
-    if not isinstance(python_version, PythonVersion):
-        msg = (
-            f"{python_version=} is not an instance of {PythonVersion.__name__}"
-        )
-        raise TypeError(msg)
     return ReadmeFile(
         description=description,
         github_owner=author,
         github_repo=repo_name,
-        python_version=python_version,
     )
 
 
@@ -109,9 +102,8 @@ jobs:
     )
 
 
-class PythonPackage(Template):
+class PythonPackage(PythonTemplate):
     type: Literal[TemplateType.PACKAGE] = TemplateType.PACKAGE
-    description: str
     pyproject_toml: PackagePyprojectToml | None = Field(
         default_factory=_default_pyproject_toml
     )

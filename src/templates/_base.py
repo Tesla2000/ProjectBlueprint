@@ -9,160 +9,44 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 
 from src.files import (
+    ClaudeMdFile,
     ClaudeReviewWorkflow,
     CodeOwnersFile,
-    File,
     Gitignore,
+    LatDocsWorkflow,
+    LatIndexFile,
     MitLicense,
-    PackageFile,
-    PreCommitConfig,
-    PreCommitRunWorkflow,
-    PythonVersion,
-    PythonVersionFile,
     ReadmeFile,
-    SetupScript,
-    TestsWorkflow,
 )
 from src.files._base import FileBase
 from src.templates._type import TemplateType
 
-_DEVCONTAINER_DOCKERFILE = """\
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
-
-RUN apt-get update && apt-get install -y --no-install-recommends \\
-        git \\
-        curl \\
-        ca-certificates \\
-        build-essential \\
-        bubblewrap \\
-        socat \\
-        nodejs \\
-        npm \\
-        openssh-client \\
-        locales-all \\
-        micro \\
-        fzf \\
-    && rm -rf /var/lib/apt/lists/*
-
-ENV LANG=en_US.UTF-8
-ENV LC_ALL=en_US.UTF-8
-
-RUN npm install -g @anthropic-ai/claude-code
-
-RUN groupadd --gid 1000 dev && useradd --uid 1000 --gid 1000 --shell /bin/bash --create-home dev
-
-ENV UV_LINK_MODE=copy
-ENV PATH="/workspace/.venv/bin:${PATH}"
-ENV PRE_COMMIT_HOME="/.jbdevcontainer/pre-commit"
-ENV EDITOR=micro
-
-RUN mkdir -p /.jbdevcontainer/pre-commit && chown -R dev:dev /.jbdevcontainer
-
-WORKDIR /workspace
-RUN chown dev:dev /workspace
-
-USER dev
-
-RUN mkdir -p /home/dev/.claude
-
-COPY --chown=dev:dev pyproject.toml uv.lock .pre-commit-config.yaml README.md ./
-RUN uv sync --group dev --no-install-project
-RUN git config --global user.email "build@example.com" && \\
-    git config --global user.name "Build" && \\
-    git init && git add -A && git commit -m init && \\
-    pre-commit run --all-files; rm -rf .git
-"""
-
-_DEVCONTAINER_CLAUDE_SETTINGS = """\
-{
-  "theme": "dark"
-}
-"""
-
-_DEVCONTAINER_POST_CREATE = """\
-#!/usr/bin/env bash
-set -e
-
-git config --global --add safe.directory /workspace
-
-if [ ! -f /home/dev/.claude/settings.json ]; then
-    cp /workspace/.devcontainer/claude-settings.json /home/dev/.claude/settings.json
-fi
-
-uv sync --group dev
-echo 'source /workspace/.venv/bin/activate' >> /home/dev/.bashrc
-echo 'eval "$(fzf --bash)"' >> /home/dev/.bashrc
-uv run pre-commit install --overwrite --hook-type pre-commit --hook-type pre-push
-"""
-
 
 def _default_readme(
-    data: Mapping[str, object],
-) -> Annotated[ReadmeFile | None, TypeError]:
-    description = data.get("description")
+    data: Mapping[str, object],  # ignore
+) -> Annotated[ReadmeFile, TypeError]:
+    description = data["description"]
     if not isinstance(description, str):
-        return None
-    python_version = data.get("python_version")
-    if not isinstance(python_version, PythonVersion):
-        msg = (
-            f"{python_version=} is not an instance of {PythonVersion.__name__}"
-        )
+        msg = f"{description=} is not an instance of str"
         raise TypeError(msg)
-    return ReadmeFile(description=description, python_version=python_version)
-
-
-def _default_python_version_file(
-    data: Mapping[str, object],  # ignore
-) -> Annotated[PythonVersionFile, TypeError]:
-    python_version = data["python_version"]
-    if not isinstance(python_version, PythonVersion):
-        msg = (
-            f"{python_version=} is not an instance of {PythonVersion.__name__}"
-        )
-        raise TypeError(msg)
-    return PythonVersionFile(python_version=python_version)
-
-
-def _default_pre_commit_config(
-    data: Mapping[str, object],  # ignore
-) -> Annotated[PreCommitConfig, TypeError]:
-    python_version = data["python_version"]
-    if not isinstance(python_version, PythonVersion):
-        msg = (
-            f"{python_version=} is not an instance of {PythonVersion.__name__}"
-        )
-        raise TypeError(msg)
-    return PreCommitConfig(python_version=python_version)
+    return ReadmeFile(description=description)
 
 
 class Template(BaseModel, ABC):
     type: TemplateType
-    description: str | None = None
-    python_version: PythonVersion = PythonVersion(minor=12)
+    description: str
     author: str = "Tesla2000"
     repo_name: str
     license: MitLicense | None = MitLicense()
     readme: ReadmeFile | None = Field(default_factory=_default_readme)
-    pre_commit_run_workflow: PreCommitRunWorkflow | None = (
-        PreCommitRunWorkflow()
-    )
-    tests_workflow: TestsWorkflow | None = TestsWorkflow()
     code_owners_file: CodeOwnersFile | None = CodeOwnersFile()
-    pre_commit_config: PreCommitConfig | None = Field(
-        default_factory=_default_pre_commit_config
-    )
-    setup_script: SetupScript | None = SetupScript()
-    python_version_file: PythonVersionFile | None = Field(
-        default_factory=_default_python_version_file
-    )
     gitignore: Gitignore | None = Gitignore()
-    package_file: PackageFile | None = PackageFile()
-    tests_init_file: File | None = File(
-        relative_path=Path("tests/__init__.py"), content=""
-    )
     claude_review_workflow: ClaudeReviewWorkflow | None = (
         ClaudeReviewWorkflow()
     )
+    claude_md: ClaudeMdFile | None = ClaudeMdFile()
+    lat_index: LatIndexFile | None = LatIndexFile()
+    lat_docs_workflow: LatDocsWorkflow | None = LatDocsWorkflow()
 
     @property
     def files(self) -> tuple[FileBase, ...]:
@@ -171,17 +55,13 @@ class Template(BaseModel, ABC):
                 None,
                 (
                     self.readme,
-                    self.pre_commit_run_workflow,
-                    self.tests_workflow,
                     self.code_owners_file,
-                    self.pre_commit_config,
-                    self.setup_script,
-                    self.python_version_file,
                     self.gitignore,
-                    self.package_file,
-                    self.tests_init_file,
                     self.license,
                     self.claude_review_workflow,
+                    self.claude_md,
+                    self.lat_index,
+                    self.lat_docs_workflow,
                 ),
             )
         )
