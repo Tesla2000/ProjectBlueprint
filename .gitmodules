@@ -1,6 +1,6 @@
 [submodule ".devcontainer"]
 	path = .devcontainer
-	url = https://github.com/Tesla2000/devcontainer
+	url = git@github.com:Tesla2000/devcontainer.git
 	branch = main
 [submodule ".claude"]
 	path = .claude

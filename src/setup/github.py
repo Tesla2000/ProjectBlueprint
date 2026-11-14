@@ -54,10 +54,7 @@ class GitHubSetup(BaseModel):
             raise TypeError(msg)
         repo = user.create_repo(repo_name, **self.repo_settings.model_dump())
         try:
-            token = self.github_token.get_secret_value()
-            remote_url = (
-                f"https://{token}@github.com/{user.login}/{repo_name}.git"
-            )
+            remote_url = f"git@github.com:{user.login}/{repo_name}.git"
             subprocess.run(  # nosec B603 B607
                 ["git", "remote", "add", "origin", remote_url],
                 cwd=project_path,
