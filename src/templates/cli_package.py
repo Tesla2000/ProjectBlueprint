@@ -39,7 +39,7 @@ class Main(BaseSettings):
         pass
 
 
-if __name__ == "__main__":  # pragma: no cover
+if __name__ == "__main__":  # pragma: no branch
     CliApp.run(Main)
 """
 

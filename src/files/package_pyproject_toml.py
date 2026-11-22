@@ -121,6 +121,7 @@ ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "CPY001", "EM102", "TRY
 [tool.pytest.ini_options]
 markers = [
     "unit: tests that exercise a single component in isolation",
+    "architecture: check if the code matches defined architecture",
     "integration: tests that verify multiple components work together",
     "e2e: tests that exercise the full pipeline against real external services",
     "smoke: quick sanity check that the basic pipeline runs",
