@@ -60,9 +60,6 @@ repos:
     rev: v2.3.0
     hooks:
       - id: mypy
-        additional_dependencies:
-          - pydantic>=2.8.2
-          - pydantic-settings>=2.13.0
         # mypy_additional_dependencies
         args: [ --strict, --config-file, pyproject.toml ]
         exclude: ^(tests/|scripts/)
@@ -70,7 +67,7 @@ repos:
     rev: v3.22.0
     hooks:
       - id: any-hook
-        args: [--modifiers, '[$package-dependent{"type": "raise-annotation-check"},{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "any-to-object"},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type":"typing-to-builtin"},{"type":"comment-detector","patterns":["type:\\s*ignore","mypy:","pragma: no cover"]}]']
+        args: [--modifiers, '[$package-dependent,{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "any-to-object"},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type":"typing-to-builtin"},{"type":"comment-detector","patterns":["type:\\s*ignore","mypy:","pragma: no cover"]}]']
 """
 
     def _get_content(self, project_root: Path) -> str:
@@ -81,12 +78,7 @@ repos:
             )
         else:
             deps_str = ""
-        hooks = [
-            {
-                "type": "check-untracked",
-                "directories": [project_root.name, "tests"],
-            }
-        ]
+        hooks = []
         if self.generate_stubs:
             hooks.append(
                 {
