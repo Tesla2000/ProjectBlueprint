@@ -7,7 +7,7 @@ from os import PathLike
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import AfterValidator, Field, model_validator
+from pydantic import AfterValidator, model_validator
 from pydantic.alias_generators import to_snake
 from pydantic_settings import (
     BaseSettings,
@@ -38,7 +38,7 @@ class Generate(BaseSettings):
         Annotated[Path, AfterValidator(_ensure_absolute)]
     ]
     template: AnyTemplate
-    setup: GitHubSetup = Field(default_factory=GitHubSetup)
+    setup: GitHubSetup
 
     @model_validator(mode="before")
     @staticmethod

@@ -21,7 +21,7 @@ class GitHubSetup(BaseModel):
     agent_auth_env_var: ClassVar[str] = "GH_TOKEN"
 
     github_token: SecretStr | None = None
-    agent_github_token: SecretStr | None = None
+    agent_github_token: SecretStr
     repo_name: str | None = None
     main_branch: str = "main"
     repo_settings: RepoSettings = RepoSettings()
@@ -58,8 +58,6 @@ class GitHubSetup(BaseModel):
         )
 
     def _write_agent_token(self, project_path: Path) -> None:
-        if self.agent_github_token is None:
-            return
         env_file = project_path / ".env"
         env_file.write_text(
             f"{self.agent_auth_env_var}="
