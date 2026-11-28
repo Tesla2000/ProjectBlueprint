@@ -1,7 +1,4 @@
-from typing import Annotated
-
-from pydantic import Discriminator
-
+from src.files._any_file import AnyFile
 from src.files.aws.deploy_script import DeployScript
 from src.files.aws.deployment_guide import DeploymentGuide
 from src.files.aws.stack_yaml import StackYaml
@@ -28,30 +25,6 @@ from src.files.readme import ReadmeFile
 from src.files.setup_script import SetupScript
 from src.files.src.package_init_py import PackageFile
 from src.files.static_site.index_html import IndexHtml
-
-AnyFile = Annotated[
-    File
-    | PackageFile
-    | MitLicense
-    | Gitignore
-    | PackagePyprojectToml
-    | PreCommitConfig
-    | ReadmeFile
-    | TestsWorkflow
-    | SetupScript
-    | VersionPatchWorkflow
-    | PreCommitRunWorkflow
-    | PyTypedFile
-    | CodeOwnersFile
-    | PythonVersionFile
-    | ClaudeReviewWorkflow
-    | IndexHtml
-    | StackYaml
-    | DeployScript
-    | DeploymentGuide
-    | ClaudeMdFile,
-    Discriminator("type"),
-]
 
 __all__ = [
     "AnyFile",

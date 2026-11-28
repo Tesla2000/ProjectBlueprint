@@ -4,7 +4,6 @@ from abc import ABC
 from collections.abc import Mapping
 from contextlib import ExitStack
 from pathlib import Path
-from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -20,14 +19,20 @@ from src.files._base import FileBase
 from src.templates._type import TemplateType
 
 
-def _default_readme(
+def read_description(
     data: Mapping[str, object],  # ignore
-) -> Annotated[ReadmeFile, TypeError]:
+) -> str:
     description = data["description"]
     if not isinstance(description, str):
         msg = f"{description=} is not an instance of str"
         raise TypeError(msg)
-    return ReadmeFile(description=description)
+    return description
+
+
+def _default_readme(
+    data: Mapping[str, object],  # ignore
+) -> ReadmeFile:
+    return ReadmeFile(description=read_description(data))
 
 
 class Template(BaseModel, ABC):

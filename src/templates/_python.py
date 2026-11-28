@@ -3,7 +3,7 @@ from __future__ import annotations
 from abc import ABC
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Self
 
 from pydantic import Field, model_validator
 
@@ -23,7 +23,7 @@ from src.templates._base import Template
 
 def _default_python_version_file(
     data: Mapping[str, object],  # ignore
-) -> Annotated[PythonVersionFile, TypeError]:
+) -> PythonVersionFile:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
@@ -35,7 +35,7 @@ def _default_python_version_file(
 
 def _default_pre_commit_config(
     data: Mapping[str, object],  # ignore
-) -> Annotated[PreCommitConfig, TypeError]:
+) -> PreCommitConfig:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
