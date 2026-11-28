@@ -6,6 +6,7 @@ from src.files.aws.deploy_script import DeployScript
 from src.files.aws.deployment_guide import DeploymentGuide
 from src.files.aws.stack_yaml import StackYaml
 from src.files.claude_md_file import ClaudeMdFile
+from src.files.claude_settings_file import ClaudeSettingsFile
 from src.files.file import File
 from src.files.github.code_owners_file import CodeOwnersFile
 from src.files.github.workflows.claude_review_workflow import (
@@ -49,7 +50,8 @@ AnyFile = Annotated[
     | StackYaml
     | DeployScript
     | DeploymentGuide
-    | ClaudeMdFile,
+    | ClaudeMdFile
+    | ClaudeSettingsFile,
     Discriminator("type"),
 ]
 
