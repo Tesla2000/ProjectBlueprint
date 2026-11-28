@@ -71,24 +71,8 @@ repos:
 """
 
     def _get_content(self, project_root: Path) -> str:
-        if self.mypy_additional_dependencies:
-            deps_str = "        additional_dependencies:\n" + "".join(
-                f"          - {dep}\n"
-                for dep in self.mypy_additional_dependencies
-            )
-        else:
-            deps_str = ""
-        hooks = []
-        if self.generate_stubs:
-            hooks.append(
-                {
-                    "type": "generate-stubs",
-                    "directories": [project_root.name],
-                }
-            )
         content = self.content.replace(
-            "$package-dependent",
-            ",".join(map(json.dumps, hooks)) + ",",
+            "$package-dependent", self._package_dependent_hooks(project_root)
         )
         content = content.replace("$project-root", project_root.name)
         content = content.replace(
@@ -96,5 +80,21 @@ repos:
             f"py{self.python_version.major}{self.python_version.minor}",
         )
         return content.replace(
-            "        # mypy_additional_dependencies\n", deps_str
+            "        # mypy_additional_dependencies\n",
+            self._mypy_additional_dependencies_block(),
+        )
+
+    def _package_dependent_hooks(self, project_root: Path) -> str:
+        hooks: list[dict[str, object]] = (
+            [{"type": "generate-stubs", "directories": [project_root.name]}]
+            if self.generate_stubs
+            else []
+        )
+        return ",".join(map(json.dumps, hooks)) + ","
+
+    def _mypy_additional_dependencies_block(self) -> str:
+        if not self.mypy_additional_dependencies:
+            return ""
+        return "        additional_dependencies:\n" + "".join(
+            f"          - {dep}\n" for dep in self.mypy_additional_dependencies
         )

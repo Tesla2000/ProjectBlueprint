@@ -89,7 +89,7 @@ class GitHubSetup(BaseModel):
     @staticmethod
     def _get_user(
         github_token: SecretStr,
-    ) -> Annotated[AuthenticatedUser, TypeError]:
+    ) -> AuthenticatedUser:
         user = Github(github_token.get_secret_value()).get_user()
         if not isinstance(user, AuthenticatedUser):
             msg = f"{user=} is not an instance of {AuthenticatedUser.__name__}"

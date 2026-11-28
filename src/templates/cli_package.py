@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import Field
 
@@ -14,6 +14,7 @@ from src.files import (
     PythonVersion,
 )
 from src.files._base import FileBase
+from src.templates._base import read_description
 from src.templates._python import PythonTemplate
 from src.templates._type import TemplateType
 
@@ -46,30 +47,32 @@ if __name__ == "__main__":  # pragma: no branch
 
 def _default_pyproject_toml(
     data: Mapping[str, object],  # ignore
-) -> Annotated[PackagePyprojectToml, TypeError]:
-    description = data["description"]
-    if not isinstance(description, str):
-        msg = f"{description=} is not an instance of str"
-        raise TypeError(msg)
+) -> PackagePyprojectToml:
+    return PackagePyprojectToml(
+        description=read_description(data),
+        dependencies=(
+            Dependency(name="pydantic-settings", constraint=">=2.13.0"),
+        ),
+        python_version=_read_python_version(data),
+        dependency_groups={},
+    )
+
+
+def _read_python_version(
+    data: Mapping[str, object],  # ignore
+) -> PythonVersion:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (
             f"{python_version=} is not an instance of {PythonVersion.__name__}"
         )
         raise TypeError(msg)
-    return PackagePyprojectToml(
-        description=description,
-        dependencies=(
-            Dependency(name="pydantic-settings", constraint=">=2.13.0"),
-        ),
-        python_version=python_version,
-        dependency_groups={},
-    )
+    return python_version
 
 
 def _default_pre_commit_config_cli(
     data: Mapping[str, object],  # ignore
-) -> Annotated[PreCommitConfig, Exception]:
+) -> PreCommitConfig:
     python_version = data["python_version"]
     if not isinstance(python_version, PythonVersion):
         msg = (

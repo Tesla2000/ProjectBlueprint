@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import Field
 
@@ -15,19 +15,16 @@ from src.files import (
     VersionPatchWorkflow,
 )
 from src.files._base import FileBase
+from src.templates._base import read_description
 from src.templates._python import PythonTemplate
 from src.templates._type import TemplateType
 
 
 def _default_pyproject_toml(
     data: Mapping[str, object],  # ignore
-) -> Annotated[PackagePyprojectToml, TypeError]:
-    description = data["description"]
-    if not isinstance(description, str):
-        msg = f"{description=} is not an instance of str"
-        raise TypeError(msg)
+) -> PackagePyprojectToml:
     return PackagePyprojectToml(
-        description=description,
+        description=read_description(data),
         dependency_groups={
             "stubs": (Dependency(name="mypy", constraint=">=1.19.1"),)
         },
@@ -36,15 +33,11 @@ def _default_pyproject_toml(
 
 def _default_readme(
     data: Mapping[str, object],  # ignore
-) -> Annotated[ReadmeFile, TypeError]:
-    description = data["description"]
-    if not isinstance(description, str):
-        msg = f"{description=} is not an instance of str"
-        raise TypeError(msg)
+) -> ReadmeFile:
     author = data.get("author")
     repo_name = data.get("repo_name")
     return ReadmeFile(
-        description=description,
+        description=read_description(data),
         github_owner=author,
         github_repo=repo_name,
     )
@@ -52,7 +45,7 @@ def _default_readme(
 
 def _default_tests_workflow(
     data: Mapping[str, object],  # ignore
-) -> Annotated[TestsWorkflow, TypeError]:
+) -> TestsWorkflow:
     python_version = data.get("python_version", PythonVersion(minor=9))
     if not isinstance(python_version, PythonVersion):
         msg = (

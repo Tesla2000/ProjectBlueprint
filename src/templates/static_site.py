@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Annotated, Literal
+from typing import Literal
 
 from pydantic import Field
 
@@ -18,7 +18,7 @@ from src.templates._type import TemplateType
 
 def _default_deploy_script(
     data: Mapping[str, object],  # ignore
-) -> Annotated[DeployScript, TypeError]:
+) -> DeployScript:
     domain = data["domain"]
     if not isinstance(domain, str):
         msg = f"{domain=} is not an instance of str"

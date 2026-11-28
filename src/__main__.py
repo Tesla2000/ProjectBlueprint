@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import shutil
-from collections.abc import MutableMapping
+from collections.abc import Generator, MutableMapping
+from contextlib import contextmanager
 from os import PathLike
 from pathlib import Path
 from typing import Annotated
@@ -19,7 +20,7 @@ from src.setup import GitHubSetup
 from src.templates import AnyTemplate
 
 
-def _ensure_absolute(path: Path) -> Annotated[Path, ValueError]:
+def _ensure_absolute(path: Path) -> Path:
     if not path.is_absolute():
         msg = f"{path} is not absolute"
         raise ValueError(msg)
@@ -55,11 +56,18 @@ class Generate(BaseSettings):
         )
         return data
 
-    def cli_cmd(self) -> Annotated[None, Exception]:
+    def cli_cmd(self) -> None:
         self.project_path.mkdir()
-        try:
+        with self._remove_project_on_fail():
             self.template.generate(self.project_path)
             self.setup.run(self.project_path)
+
+    @contextmanager
+    def _remove_project_on_fail(
+        self,
+    ) -> Generator[None]:
+        try:
+            yield
         except Exception:
             shutil.rmtree(self.project_path)
             raise

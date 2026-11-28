@@ -14,5 +14,5 @@ class PyTypedFile(FileBase):
     relative_path: Path = Path("py.typed")
     content: str = ""
 
-    def get_path(self, project_root: Path) -> Path:
+    def _get_path(self, project_root: Path) -> Path:
         return project_root / to_snake(project_root.name) / self.relative_path
