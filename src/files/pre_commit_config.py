@@ -47,7 +47,7 @@ repos:
       - id: mypy
         # mypy_additional_dependencies
         args: [ --strict, --config-file, pyproject.toml ]
-        exclude: ^(tests/|scripts/)
+        exclude: ^(tests/|scripts/|\\.claude/)
   - repo: https://github.com/Tesla2000/any-hook
     rev: v3.22.0
     hooks:

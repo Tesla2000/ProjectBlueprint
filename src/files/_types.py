@@ -26,3 +26,4 @@ class FileType(StrEnum):
     DEPLOYMENT_GUIDE = auto()
     CLAUDE_MD = auto()
     CLAUDE_SETTINGS = auto()
+    CLAUDE_LOCAL_SETTINGS = auto()

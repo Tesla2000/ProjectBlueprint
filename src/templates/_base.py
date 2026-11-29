@@ -8,6 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from src.files import (
+    ClaudeLocalSettingsFile,
     ClaudeMdFile,
     ClaudeReviewWorkflow,
     ClaudeSettingsFile,
@@ -50,6 +51,9 @@ class Template(BaseModel, ABC):
     )
     claude_md: ClaudeMdFile | None = ClaudeMdFile()
     claude_settings: ClaudeSettingsFile | None = ClaudeSettingsFile()
+    claude_local_settings: ClaudeLocalSettingsFile | None = (
+        ClaudeLocalSettingsFile()
+    )
 
     @property
     def files(self) -> tuple[FileBase, ...]:
@@ -64,6 +68,7 @@ class Template(BaseModel, ABC):
                     self.claude_review_workflow,
                     self.claude_md,
                     self.claude_settings,
+                    self.claude_local_settings,
                 ),
             )
         )

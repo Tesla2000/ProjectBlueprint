@@ -5,7 +5,7 @@ import os
 import subprocess  # noqa: S404  # nosec B404
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, ClassVar
+from typing import Annotated
 
 from github import Github
 from github.AuthenticatedUser import AuthenticatedUser
@@ -18,10 +18,7 @@ from src.setup.repo_settings import RepoSettings
 
 
 class GitHubSetup(BaseModel):
-    agent_auth_env_var: ClassVar[str] = "GH_TOKEN"
-
     github_token: SecretStr | None = None
-    agent_github_token: SecretStr
     repo_name: str | None = None
     main_branch: str = "main"
     repo_settings: RepoSettings = RepoSettings()
@@ -32,7 +29,6 @@ class GitHubSetup(BaseModel):
         self, project_path: Path
     ) -> Annotated[None, TypeError, Exception, RuntimeError]:
         self._run_setup_script(project_path)
-        self._write_agent_token(project_path)
         if self.github_token is not None:
             self._create_repo(project_path, self.github_token)
 
@@ -57,14 +53,6 @@ class GitHubSetup(BaseModel):
             check=True,
         )
 
-    def _write_agent_token(self, project_path: Path) -> None:
-        env_file = project_path / ".env"
-        env_file.write_text(
-            f"{self.agent_auth_env_var}="
-            f"{self.agent_github_token.get_secret_value()}\n"
-        )
-        env_file.chmod(0o600)
-
     def _create_repo(
         self, project_path: Path, github_token: SecretStr
     ) -> Annotated[None, TypeError, Exception, RuntimeError]:
@@ -75,9 +63,7 @@ class GitHubSetup(BaseModel):
         repo = user.create_repo(repo_name, **self.repo_settings.model_dump())
         self._populate_repo(project_path, repo)
 
-    def _populate_repo(
-        self, project_path: Path, repo: Repository
-    ) -> Annotated[None, Exception, RuntimeError]:
+    def _populate_repo(self, project_path: Path, repo: Repository) -> None:
         try:
             self._push_and_configure(project_path, repo)
         except Exception:
