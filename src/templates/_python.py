@@ -8,6 +8,7 @@ from typing import Self
 from pydantic import Field, model_validator
 
 from src.files import (
+    Dependency,
     File,
     PackageFile,
     PreCommitConfig,
@@ -42,7 +43,12 @@ def _default_pre_commit_config(
             f"{python_version=} is not an instance of {PythonVersion.__name__}"
         )
         raise TypeError(msg)
-    return PreCommitConfig(python_version=python_version)
+    return PreCommitConfig(
+        python_version=python_version,
+        mypy_additional_dependencies=(
+            Dependency(name="pydantic", constraint=">=2.8.2"),
+        ),
+    )
 
 
 class PythonTemplate(Template, ABC):

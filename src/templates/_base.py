@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from src.files import (
     ClaudeMdFile,
     ClaudeReviewWorkflow,
+    ClaudeSettingsFile,
     CodeOwnersFile,
     Gitignore,
     MitLicense,
@@ -48,6 +49,7 @@ class Template(BaseModel, ABC):
         ClaudeReviewWorkflow()
     )
     claude_md: ClaudeMdFile | None = ClaudeMdFile()
+    claude_settings: ClaudeSettingsFile | None = ClaudeSettingsFile()
 
     @property
     def files(self) -> tuple[FileBase, ...]:
@@ -61,6 +63,7 @@ class Template(BaseModel, ABC):
                     self.license,
                     self.claude_review_workflow,
                     self.claude_md,
+                    self.claude_settings,
                 ),
             )
         )

@@ -11,7 +11,12 @@ uv run pre-commit autoupdate
 git add .
 git commit -m "Initial commit"
 
-git submodule add -b main git@github.com:Tesla2000/ai-knowledge.git .claude
+# shared agentic config: plugins (enabled by .claude/settings.json) and rules
+git submodule add -b main git@github.com:Tesla2000/agentic-hooks.git .claude/shared/hooks
+git submodule add -b main git@github.com:Tesla2000/agentic-skills.git .claude/shared/skills
+git submodule add -b main git@github.com:Tesla2000/agentic-agents.git .claude/shared/agents
+git submodule add -b main git@github.com:Tesla2000/agentic-commands.git .claude/shared/commands
+git submodule add -b main git@github.com:Tesla2000/agentic-rules.git .claude/rules/shared
 git submodule add -b main git@github.com:Tesla2000/devcontainer.git .devcontainer
 
 # pre-commit refuses to install while a local core.hooksPath is set; clear a stale one first

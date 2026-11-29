@@ -41,21 +41,6 @@ repos:
     hooks:
       - id: detect-secrets
         args: [--exclude-files, '^(README\\.md|alembic/.*)$']
-  - repo: https://github.com/Tesla2000/vulture
-    rev: v0.0.4
-    hooks:
-      - id: vulture
-        args:
-          [
-            ".",
-            "--exclude",
-            ".venv,venv,tests,.claude",
-            "--ignore-attributes-for-classes=.*",
-            "--ignore-decorators=@app.*,@pytest.fixture,@property,@model_validator,@field_serializer,@field_validator",
-            "--ignore-names=Meta,__dict__,cli_cmd",
-             "--extra-sys-path=.venv/lib/python3.12/site-packages,.",
-          ]
-        stages: [ pre-commit ]
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v2.3.0
     hooks:
@@ -72,7 +57,7 @@ repos:
 
     def _get_content(self, project_root: Path) -> str:
         content = self.content.replace(
-            "$package-dependent", self._package_dependent_hooks(project_root)
+            "$package-dependent,", self._package_dependent_hooks(project_root)
         )
         content = content.replace("$project-root", project_root.name)
         content = content.replace(
@@ -90,7 +75,7 @@ repos:
             if self.generate_stubs
             else []
         )
-        return ",".join(map(json.dumps, hooks)) + ","
+        return "".join(json.dumps(hook) + "," for hook in hooks)
 
     def _mypy_additional_dependencies_block(self) -> str:
         if not self.mypy_additional_dependencies:
