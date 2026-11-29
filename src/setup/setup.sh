@@ -19,6 +19,10 @@ git submodule add -b main git@github.com:Tesla2000/agentic-commands.git .claude/
 git submodule add -b main git@github.com:Tesla2000/agentic-rules.git .claude/rules/shared
 git submodule add -b main git@github.com:Tesla2000/devcontainer.git .devcontainer
 
+for path in .claude/shared/hooks .claude/shared/skills .claude/shared/agents .claude/shared/commands .claude/rules/shared .devcontainer; do
+  git -C "$path" checkout -B main "origin/main"
+done
+
 # pre-commit refuses to install while a local core.hooksPath is set; clear a stale one first
 git config --local --unset-all core.hooksPath || true
 uv run pre-commit install --hook-type pre-commit --hook-type pre-push
