@@ -15,7 +15,7 @@ from src.files.python_version_file import PythonVersion
 class PreCommitConfig(FileBase):
     type: Literal[FileType.PRE_COMMIT_CONFIG] = FileType.PRE_COMMIT_CONFIG
     relative_path: Path = Path(".pre-commit-config.yaml")
-    mypy_additional_dependencies: tuple[Dependency, ...]
+    mypy_additional_dependencies: tuple[Dependency, ...] = ()
     generate_stubs: CliImplicitFlag[bool] = False
     python_version: PythonVersion
     content: str = """\
@@ -78,6 +78,8 @@ repos:
         return "".join(json.dumps(hook) + "," for hook in hooks)
 
     def _mypy_additional_dependencies_block(self) -> str:
+        if not self.mypy_additional_dependencies:
+            return ""
         return "        additional_dependencies:\n" + "".join(
             f"          - {dep}\n" for dep in self.mypy_additional_dependencies
         )
