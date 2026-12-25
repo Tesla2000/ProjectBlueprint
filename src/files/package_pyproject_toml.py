@@ -122,7 +122,6 @@ preview = true
 
 [tool.ruff.lint.pylint]
 max-args = 2
-max-statements = 5
 
 [tool.pytest.ini_options]
 markers = [

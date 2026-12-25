@@ -4,16 +4,23 @@ from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from src.files._base import FileBase
 from src.files._types import FileType
 
 
-class ClaudeLocalSettingsFile(FileBase):
+class ClaudeLocalSettingsFile(FileBase, BaseSettings):
     """Writes .claude/settings.local.json with secrets exposed as env vars.
 
     The file is created with 0600 permissions because it holds secret values.
+    Values can be passed directly or read from CLAUDE_LOCAL_SETTINGS_* env vars.
     """
+
+    model_config = SettingsConfigDict(
+        frozen=True,
+        env_prefix="CLAUDE_LOCAL_SETTINGS_",
+    )
 
     type: Literal[FileType.CLAUDE_LOCAL_SETTINGS] = (
         FileType.CLAUDE_LOCAL_SETTINGS
