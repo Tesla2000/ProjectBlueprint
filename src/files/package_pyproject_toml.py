@@ -82,6 +82,7 @@ test = [
 ]
 dev = [
     {include-group = "test"},
+    "any-hook ; python_full_version >= '3.12'",
     "mypy",
     "pre-commit"
 ]
