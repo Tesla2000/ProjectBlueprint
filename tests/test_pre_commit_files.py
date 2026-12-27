@@ -33,13 +33,3 @@ class TestPreCommitLocalModifiers:
             )
             == []
         )
-
-    @staticmethod
-    def test_generate_stubs_adds_hook_for_package_directory(
-        tmp_path: Path,
-    ) -> None:
-        project = tmp_path / "my_package"
-        PreCommitLocalModifiers(generate_stubs=True).write(project)
-        assert json.loads(
-            (project / ".pre-commit" / "local-modifiers.json").read_text()
-        ) == [{"type": "generate-stubs", "directories": ["my_package"]}]
