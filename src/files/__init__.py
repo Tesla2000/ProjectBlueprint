@@ -2,6 +2,7 @@ from src.files._any_file import AnyFile
 from src.files.aws.deploy_script import DeployScript
 from src.files.aws.deployment_guide import DeploymentGuide
 from src.files.aws.stack_yaml import StackYaml
+from src.files.claude_local_settings_file import ClaudeLocalSettingsFile
 from src.files.claude_md_file import ClaudeMdFile
 from src.files.claude_settings_file import ClaudeSettingsFile
 from src.files.file import File
@@ -29,6 +30,7 @@ from src.files.static_site.index_html import IndexHtml
 
 __all__ = [
     "AnyFile",
+    "ClaudeLocalSettingsFile",
     "ClaudeMdFile",
     "ClaudeReviewWorkflow",
     "ClaudeSettingsFile",

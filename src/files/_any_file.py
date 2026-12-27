@@ -5,6 +5,7 @@ from pydantic import Discriminator
 from src.files.aws.deploy_script import DeployScript
 from src.files.aws.deployment_guide import DeploymentGuide
 from src.files.aws.stack_yaml import StackYaml
+from src.files.claude_local_settings_file import ClaudeLocalSettingsFile
 from src.files.claude_md_file import ClaudeMdFile
 from src.files.claude_settings_file import ClaudeSettingsFile
 from src.files.file import File
@@ -51,7 +52,8 @@ AnyFile = Annotated[
     | DeployScript
     | DeploymentGuide
     | ClaudeMdFile
-    | ClaudeSettingsFile,
+    | ClaudeSettingsFile
+    | ClaudeLocalSettingsFile,
     Discriminator("type"),
 ]
 

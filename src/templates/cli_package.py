@@ -24,13 +24,15 @@ _CLI_MYPY_DEPS = (
 )
 
 _MAIN_PY_CONTENT = """\
+from typing import ClassVar
+
 from pydantic_settings import BaseSettings
 from pydantic_settings import CliApp
 from pydantic_settings import SettingsConfigDict
 
 
 class Main(BaseSettings):
-    model_config = SettingsConfigDict(
+    model_config: ClassVar[SettingsConfigDict] = SettingsConfigDict(
         env_nested_delimiter="__",
         cli_parse_args=True,
         cli_kebab_case=True,

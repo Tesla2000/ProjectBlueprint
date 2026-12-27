@@ -29,6 +29,7 @@ class ClaudeSettingsFile(FileBase):
     "agentic-skills@agentic-skills": true,
     "agentic-agents@agentic-agents": true,
     "agentic-commands@agentic-commands": true
-  }
+  },
+  "autoCompactWindow": 400000
 }
 """
