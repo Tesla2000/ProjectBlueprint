@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Literal
-
-from pydantic_settings import CliImplicitFlag
 
 from src.files._base import FileBase
 from src.files._types import FileType
@@ -16,7 +13,6 @@ class PreCommitConfig(FileBase):
     type: Literal[FileType.PRE_COMMIT_CONFIG] = FileType.PRE_COMMIT_CONFIG
     relative_path: Path = Path(".pre-commit-config.yaml")
     mypy_additional_dependencies: tuple[Dependency, ...] = ()
-    generate_stubs: CliImplicitFlag[bool] = False
     python_version: PythonVersion
     content: str = """\
 repos:
@@ -49,17 +45,14 @@ repos:
         args: [ --strict, --config-file, pyproject.toml ]
         exclude: ^(tests/|scripts/|\\.claude/)
   - repo: https://github.com/Tesla2000/any-hook
-    rev: v3.27.0
+    rev: v3.32.0
     hooks:
       - id: any-hook
-        args: [--modifiers, '[$package-dependent,{"type": "remove-f-prefix"},{"type": "open-to-path"},{"type": "any-to-object"},{"type":"pydantic-config-to-model-config"},{"type":"local-imports"},{"type":"pydantic-v1-to-v2"},{"type":"str-enum-inheritance"},{"type":"forbidden-functions","forbidden_functions":["hasattr","getattr"]},{"type":"utcnow-to-datetime-now"},{"type":"len-as-bool"},{"type":"typing-to-builtin"},{"type":"comment-detector","patterns":["type:\\\\s*ignore","mypy:","pragma: no cover"]},{"type":"multiple-public-classes-check","excluded_paths":["test_*.py"]}]']
+        args: [--modifiers, .pre-commit/shared/modifiers.json, --modifiers, .pre-commit/local-modifiers.json]
 """
 
     def _get_content(self, project_root: Path) -> str:
-        content = self.content.replace(
-            "$package-dependent,", self._package_dependent_hooks(project_root)
-        )
-        content = content.replace("$project-root", project_root.name)
+        content = self.content.replace("$project-root", project_root.name)
         content = content.replace(
             "$python-target-version",
             f"py{self.python_version.major}{self.python_version.minor}",
@@ -68,14 +61,6 @@ repos:
             "        # mypy_additional_dependencies\n",
             self._mypy_additional_dependencies_block(),
         )
-
-    def _package_dependent_hooks(self, project_root: Path) -> str:
-        hooks: list[dict[str, object]] = (
-            [{"type": "generate-stubs", "directories": [project_root.name]}]
-            if self.generate_stubs
-            else []
-        )
-        return "".join(json.dumps(hook) + "," for hook in hooks)
 
     def _mypy_additional_dependencies_block(self) -> str:
         if not self.mypy_additional_dependencies:

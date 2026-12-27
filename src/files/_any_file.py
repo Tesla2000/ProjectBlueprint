@@ -24,6 +24,7 @@ from src.files.gitignore import Gitignore
 from src.files.mit_license import MitLicense
 from src.files.package_pyproject_toml import PackagePyprojectToml
 from src.files.pre_commit_config import PreCommitConfig
+from src.files.pre_commit_local_modifiers import PreCommitLocalModifiers
 from src.files.py_typed_file import PyTypedFile
 from src.files.python_version_file import PythonVersionFile
 from src.files.readme import ReadmeFile
@@ -38,6 +39,7 @@ AnyFile = Annotated[
     | Gitignore
     | PackagePyprojectToml
     | PreCommitConfig
+    | PreCommitLocalModifiers
     | ReadmeFile
     | TestsWorkflow
     | SetupScript

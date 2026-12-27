@@ -22,3 +22,7 @@
 	path = .claude/rules/shared
 	url = git@github.com:Tesla2000/agentic-rules.git
 	branch = main
+[submodule ".pre-commit/shared"]
+	path = .pre-commit/shared
+	url = https://github.com/Tesla2000/any-hook-config.git
+	branch = main
