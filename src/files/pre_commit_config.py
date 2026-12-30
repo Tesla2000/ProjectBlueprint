@@ -4,8 +4,8 @@ from pathlib import Path
 from typing import Literal
 
 from src.files._base import FileBase
+from src.files._dependency import Dependency
 from src.files._types import FileType
-from src.files.package_pyproject_toml import Dependency
 from src.files.python_version_file import PythonVersion
 
 
@@ -45,7 +45,7 @@ repos:
         args: [ --strict, --config-file, pyproject.toml ]
         exclude: ^(tests/|scripts/|\\.claude/)
   - repo: https://github.com/Tesla2000/any-hook
-    rev: v3.32.0
+    rev: v3.38.0
     hooks:
       - id: any-hook
         args: [--modifiers, .pre-commit/shared/modifiers.json, --modifiers, .pre-commit/local-modifiers.json]

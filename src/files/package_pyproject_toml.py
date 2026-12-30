@@ -4,21 +4,13 @@ from pathlib import Path
 from string import Template
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import EmailStr, Field
 from pydantic.alias_generators import to_snake
 
 from src.files._base import FileBase
+from src.files._dependency import Dependency
 from src.files._types import FileType
 from src.files.python_version_file import PythonVersion
-
-
-class Dependency(BaseModel):
-    model_config = ConfigDict(frozen=True)
-    name: str
-    constraint: str = ""
-
-    def __str__(self) -> str:
-        return f"{self.name}{self.constraint}"
 
 
 def _default_classifiers(
@@ -112,13 +104,16 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["$project_name_low"]
 
+[tool.uv.sources]
+any-hook = { git = "https://github.com/Tesla2000/any-hook", tag = "v3.38.0" }
+
 [tool.ruff]
 line-length = 79
 
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = ["D", "E501", "S101", "S603", "S607", "COM812", "CPY001", "EM102", "TRY003", "TRY301", "TC001", "TC002", "TC003", "T201", "CPY001"]
-extend-select = ["PLR0913", "PLR0915"]
+extend-select = ["PLR0904", "PLR0913", "PLR0915", "SLF001"]
 preview = true
 
 [tool.ruff.lint.pylint]

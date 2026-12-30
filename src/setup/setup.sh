@@ -4,6 +4,10 @@ set -e
 git init
 git branch -M main
 
+# pin any-hook (dev dependency, git-only) to its latest stable release tag
+ANY_HOOK_TAG=$(git ls-remote --tags --refs https://github.com/Tesla2000/any-hook.git | awk -F/ '{print $3}' | awk '!/-/' | sort -V | tail -n 1)
+sed -i "/^any-hook = /s/tag = \"[^\"]*\"/tag = \"$ANY_HOOK_TAG\"/" pyproject.toml
+
 uv sync
 
 uv run pre-commit autoupdate
