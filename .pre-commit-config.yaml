@@ -30,7 +30,7 @@ repos:
           - pygithub
         args: [ --strict, --config-file, pyproject.toml ]
   - repo: https://github.com/Tesla2000/any-hook
-    rev: v3.32.0
+    rev: v3.38.0
     hooks:
       - id: any-hook
         args: [--modifiers, .pre-commit/shared/modifiers.json, --modifiers, .pre-commit/local-modifiers.json]
