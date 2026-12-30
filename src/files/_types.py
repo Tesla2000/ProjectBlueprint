@@ -12,6 +12,7 @@ class FileType(StrEnum):
     TESTS_WORKFLOW = auto()
     README = auto()
     PRE_COMMIT_CONFIG = auto()
+    PRE_COMMIT_LOCAL_MODIFIERS = auto()
     SETUP_SCRIPT = auto()
     PACKAGE = auto()
     STUB_GENERATION_WORKFLOW = auto()

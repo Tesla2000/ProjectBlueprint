@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v4.1.1
+      with:
+        submodules: true
     - uses: actions/setup-python@v5
       with:
         python-version: "3.12"

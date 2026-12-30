@@ -12,6 +12,7 @@ from src.files import (
     File,
     PackageFile,
     PreCommitConfig,
+    PreCommitLocalModifiers,
     PreCommitRunWorkflow,
     PythonVersion,
     PythonVersionFile,
@@ -60,6 +61,9 @@ class PythonTemplate(Template, ABC):
     pre_commit_config: PreCommitConfig | None = Field(
         default_factory=_default_pre_commit_config
     )
+    pre_commit_local_modifiers: PreCommitLocalModifiers = (
+        PreCommitLocalModifiers()
+    )
     setup_script: SetupScript | None = SetupScript()
     python_version_file: PythonVersionFile | None = Field(
         default_factory=_default_python_version_file
@@ -88,6 +92,7 @@ class PythonTemplate(Template, ABC):
                     self.pre_commit_run_workflow,
                     self.tests_workflow,
                     self.pre_commit_config,
+                    self.pre_commit_local_modifiers,
                     self.setup_script,
                     self.python_version_file,
                     self.package_file,

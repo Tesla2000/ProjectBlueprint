@@ -5,8 +5,8 @@ from string import Template
 from typing import Literal
 
 from src.files._base import FileBase
+from src.files._python_version import PythonVersion
 from src.files._types import FileType
-from src.files.python_version_file import PythonVersion
 
 
 class ReadmeFile(FileBase):
